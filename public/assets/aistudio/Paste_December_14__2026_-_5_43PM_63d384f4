@@ -1,0 +1,1637 @@
+# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+
+## Bikash Bowmick — Personal Portfolio Website
+
+**Document Version:** 1.0  
+**Date:** 14 December 2026  
+**Project Type:** Professional Personal Portfolio Website  
+**Project Status:** Planning / Development Ready for Review  
+**Product Owner:** Bikash Bowmick
+
+---
+
+# 1. PROJECT OVERVIEW
+
+## 1.1 Project Name
+
+**Bikash Bowmick — Personal Portfolio Website**
+
+## 1.2 Project Summary
+
+The objective is to build a professional, modern, creative, and responsive personal portfolio website for Bikash Bowmick.
+
+The website will present personal information, educational qualifications, professional experience, industrial engineering expertise, technical skills, projects, training, organizational membership, and social media profiles.
+
+The website will have two separate interfaces:
+
+1. **Public Portfolio Website:** A single-page professional portfolio accessible to everyone.
+2. **Admin Dashboard:** A separately protected administrative interface for managing website content.
+
+The website will use Supabase as its dedicated backend infrastructure and Vercel for hosting and deployment.
+
+The website must support English and Bangla, with English as the default language.
+
+## 1.3 Main Objectives
+
+- Establish a professional online identity.
+- Showcase educational qualifications and career development.
+- Present current professional experience in Industrial Engineering.
+- Demonstrate technical and web development skills.
+- Showcase personal software and website projects.
+- Provide professional contact opportunities.
+- Allow independent content management through an Admin Dashboard.
+- Maintain secure, scalable, and maintainable website architecture.
+
+---
+
+# 2. PROJECT OWNER INFORMATION
+
+## 2.1 Personal Profile
+
+**Full Name:** Bikash Bowmick
+
+**Professional Title:**
+
+IE Motivator | Textile Engineering Student | Web Development Enthusiast
+
+**Location:** Chittagong, Bangladesh
+
+**Profile Image:** Use the profile photograph supplied by the project owner.
+
+## 2.2 Professional Introduction
+
+Use the following initial English biography:
+
+"I am a Diploma in Textile Engineering student at National Polytechnic Institute (NPC), currently working as an IE Motivator at HKD Outdoor Innovation Limited.
+
+I am passionate about Industrial Engineering, garment manufacturing, production efficiency, method improvement, and continuous improvement.
+
+My primary career goal is to become a skilled Industrial Engineer. Alongside my professional career, I enjoy learning and practicing web development during my free time."
+
+The biography must be editable through the Admin Dashboard.
+
+---
+
+# 3. TARGET USERS
+
+## 3.1 Primary Visitors
+
+- Recruiters and HR professionals.
+- Industrial Engineering professionals.
+- Garments and textile industry professionals.
+- Potential employers.
+- Web development clients.
+- Developers and technology enthusiasts.
+- Professional contacts.
+
+## 3.2 Administrator
+
+The website owner, Bikash Bowmick, will be the authorized administrator.
+
+There will be no public registration for administrator access.
+
+---
+
+# 4. TECHNOLOGY STACK
+
+## 4.1 Frontend
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Responsive design
+- Modern CSS animations
+- Modular and maintainable frontend code
+
+## 4.2 Backend
+
+**Supabase**
+
+Required services:
+
+- Supabase PostgreSQL Database
+- Supabase Authentication
+- Supabase Storage
+- Row Level Security (RLS)
+
+## 4.3 Hosting
+
+**Vercel**
+
+Requirements:
+
+- Production deployment.
+- HTTPS.
+- Environment variable management.
+- Git-based deployment workflow.
+- Custom domain support when purchased.
+- Preview deployment for development.
+
+## 4.4 Project Separation
+
+A new, dedicated Supabase project must be created exclusively for this personal portfolio.
+
+Do not reuse any existing Supabase project belonging to other applications.
+
+Proposed Supabase Project Name:
+
+`bikash-personal-portfolio`
+
+---
+
+# 5. WEBSITE ARCHITECTURE
+
+## 5.1 Public Website
+
+URL:
+
+`/`
+
+Website type:
+
+Single Page Application / Single Page Portfolio.
+
+All public information will be displayed on one main page with centralized navigation.
+
+## 5.2 Admin Website
+
+Admin Login:
+
+`/admin`
+
+Admin Dashboard:
+
+`/admin/dashboard`
+
+Admin management routes may include:
+
+- `/admin/profile`
+- `/admin/education`
+- `/admin/experience`
+- `/admin/skills`
+- `/admin/projects`
+- `/admin/training`
+- `/admin/memberships`
+- `/admin/social-links`
+- `/admin/settings`
+
+All administrative routes must require authentication and authorization.
+
+Visitors must never access administrative management functions.
+
+---
+
+# 6. DESIGN REQUIREMENTS
+
+## 6.1 Design Direction
+
+Selected Design:
+
+**Creative Developer Portfolio**
+
+The design should combine modern developer aesthetics with a professional personal portfolio presentation.
+
+## 6.2 Visual Style
+
+- Modern creative layouts.
+- Premium dark visual appearance.
+- Attractive gradients.
+- Professional typography.
+- Subtle animations.
+- Interactive elements.
+- Clean spacing.
+- Consistent design components.
+- Professional iconography.
+- Smooth transitions.
+
+Avoid excessive animation, overcrowded sections, and unnecessary decorative effects.
+
+## 6.3 Theme System
+
+The website should support:
+
+- Dark Theme.
+- Light Theme.
+
+Theme preference should persist between visits.
+
+## 6.4 Responsive Design
+
+Support:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Mobile navigation must be accessible and functional.
+
+## 6.5 Typography
+
+Use modern, readable typography that supports both English and Bangla.
+
+The selected Bangla font must display Bangla characters correctly.
+
+---
+
+# 7. LANGUAGE SYSTEM
+
+## 7.1 Language Support
+
+Two languages are required:
+
+1. English.
+2. Bangla.
+
+## 7.2 Default Language
+
+English must be the default language.
+
+## 7.3 Language Switcher
+
+Position: Website Header.
+
+Display:
+
+`EN | বাংলা`
+
+## 7.4 Functional Requirements
+
+- The first-time visitor should see English.
+- Visitors can switch between English and Bangla.
+- Every supported public section must have translated content.
+- Navigation labels and buttons must change language.
+- Form labels and validation messages must change language.
+- Admin interface should also support English and Bangla.
+- The selected language must persist using localStorage.
+- Missing translated content must have a defined English fallback.
+
+Language preference should be separated from database content.
+
+---
+
+# 8. PUBLIC WEBSITE — FUNCTIONAL REQUIREMENTS
+
+## 8.1 Header and Navigation
+
+The header must contain:
+
+- Brand/Name: Bikash Bowmick.
+- Home.
+- About Me.
+- Education.
+- Experience.
+- Skills.
+- Projects.
+- Training & Membership.
+- Contact.
+- Language Switcher.
+- Theme Toggle.
+
+Desktop should use a professional navigation layout.
+
+Mobile should use an accessible collapsible navigation menu.
+
+The header may remain sticky while scrolling.
+
+## 8.2 Hero Section
+
+This is the first section visitors see.
+
+Required content:
+
+- Profile photograph.
+- Full Name.
+- Professional Title.
+- Professional Introduction.
+- Location.
+- Primary Call-to-Action.
+- Secondary Call-to-Action.
+- Social Media Icons.
+
+Professional Title:
+
+"IE Motivator | Textile Engineering Student | Web Development Enthusiast"
+
+Required buttons:
+
+1. About Me.
+2. View My Projects.
+3. Download CV.
+
+CV download should be available only after a CV file has been uploaded.
+
+## 8.3 About Me Section
+
+Display:
+
+- Personal Introduction.
+- Educational Background.
+- Current Profession.
+- Career Objective.
+- Technical Interests.
+- Professional Interests.
+
+Initial Career Objectives:
+
+**Primary Goal:** Become a skilled Industrial Engineer.
+
+**Secondary Interest:** Practice part-time web development during free time.
+
+All descriptions must be editable.
+
+## 8.4 Education Section
+
+Display education information using a professional timeline or education cards.
+
+### Education Record 1
+
+Qualification: Secondary School Certificate (SSC)
+
+Institution: Chittagong Airport High School
+
+Passing Year: 2023
+
+Status: Completed.
+
+### Education Record 2
+
+Qualification: Diploma in Textile Engineering
+
+Institution: National Polytechnic Institute (NPC)
+
+Current Semester: 5th Semester
+
+Expected Completion: 2029
+
+Status: Currently Studying.
+
+Admin must be able to:
+
+- Add education.
+- Edit education.
+- Delete education.
+- Change education status.
+- Update passing or expected completion year.
+- Update institution information.
+
+## 8.5 Work Experience Section
+
+Display professional experience in a timeline or experience card format.
+
+### Current Employment
+
+Company: HKD Outdoor Innovation Limited
+
+Designation: IE Motivator
+
+Department: Industrial Engineering
+
+Floor: B4
+
+Workplace: K2, Chittagong, Bangladesh.
+
+Joining Date: 18 June 2026.
+
+Employment Status: Currently Working.
+
+### Professional Responsibilities
+
+Display the following responsibilities:
+
+1. Operator Motivation.
+2. Production Efficiency Improvement.
+3. Time Study & Method Study.
+4. Line Balancing.
+5. Production Monitoring.
+6. Bottleneck Identification.
+7. Industrial Engineering Activities.
+
+Responsibilities must be editable through the Admin Dashboard.
+
+Future employment records must be supported.
+
+## 8.6 Skills & Expertise Section
+
+Create two separate skill categories.
+
+### A. Industrial Engineering Skills
+
+- Time Study.
+- Method Study.
+- SMV/SAM Analysis.
+- Line Balancing.
+- Production Efficiency.
+- Bottleneck Analysis.
+- Workstation Layout.
+- Production Monitoring.
+
+### B. Technical Skills
+
+- HTML.
+- CSS.
+- JavaScript.
+- Frontend Development.
+- AI Tools.
+
+### Skill Management
+
+Admin must be able to:
+
+- Add skills.
+- Edit skills.
+- Delete skills.
+- Categorize skills.
+- Change skill order.
+- Publish or hide skills.
+
+Do not invent proficiency percentages.
+
+Skill progress indicators should only be displayed if the administrator explicitly supplies the corresponding values.
+
+## 8.7 Projects Section
+
+Section Title:
+
+"My Projects"
+
+Display project information using interactive project cards.
+
+### Project 1
+
+Name: IE-Stopwatch App
+
+Category: Android Application.
+
+Initial Description:
+
+An Industrial Engineering stopwatch application designed to support time study and related work measurement activities.
+
+### Project 2
+
+Name: Time Task BD Website
+
+Category: Website.
+
+Description: To be added by administrator.
+
+### Project 3
+
+Name: Prokhik App
+
+Category: Application.
+
+Description: To be added by administrator.
+
+### Project Card Requirements
+
+Each card should support:
+
+- Project Name.
+- Project Description.
+- Project Category.
+- Project Thumbnail.
+- Project Gallery (optional).
+- Technologies Used.
+- Live Demo URL.
+- GitHub URL.
+- Project Status.
+- Featured Project Setting.
+
+Do not invent project URLs, screenshots, or technologies.
+
+Admin must be able to create, update, delete, reorder, publish, and hide projects.
+
+## 8.8 Training & Learning Section
+
+Display educational training and professional learning activities.
+
+### Digital Marketing
+
+Course/Subject: Digital Marketing.
+
+Training Platform: DigiLearner.
+
+Website:
+
+https://digilearner.net/
+
+Certificate Status: Not yet confirmed.
+
+The interface must not falsely represent an unconfirmed certificate as completed or awarded.
+
+Admin can later add course dates, completion status, and certificate files.
+
+## 8.9 Membership & Activities Section
+
+### Bangladesh Ansar & VDP
+
+Organization: Bangladesh Ansar & VDP.
+
+Membership Type: Town Defence Party (TDP).
+
+Membership Status: Registered Member.
+
+Official Portal:
+
+https://avmis.ansarvdp.gov.bd/
+
+Display this information under Membership & Activities.
+
+Do not classify this membership as a training certificate.
+
+Optional membership fields:
+
+- Membership Date.
+- Member ID (private by default).
+- Membership Certificate.
+- Additional Description.
+
+Do not publicly display private membership information without explicit authorization.
+
+## 8.10 Social Media Section
+
+Support the following nine platforms:
+
+1. Facebook.
+2. LinkedIn.
+3. Instagram.
+4. GitHub.
+5. YouTube.
+6. WhatsApp.
+7. TikTok.
+8. X (Twitter).
+9. Threads.
+
+### Social Integration
+
+The owner will add social media URLs later.
+
+Until a URL has been saved:
+
+- Show no broken links.
+- Do not create fake profile URLs.
+- Hide unavailable social profile buttons.
+
+After adding a URL:
+
+- Display the correct platform icon.
+- Open the correct profile.
+- Use appropriate external link security attributes.
+- Allow the administrator to change or remove the URL.
+
+## 8.11 Contact Section
+
+Display professional contact information.
+
+### Email
+
+bikashbowmick5@gmail.com
+
+Email Button:
+
+`mailto:bikashbowmick5@gmail.com`
+
+### Mobile Number
+
++8801862978128
+
+Call Button:
+
+Use the `tel:` URI.
+
+### WhatsApp
+
+Create a direct WhatsApp contact link using the supplied mobile number.
+
+The phone number must be stored in a consistent international format.
+
+### Location
+
+Chittagong, Bangladesh.
+
+### Contact Form
+
+Required fields:
+
+- Name.
+- Email.
+- Subject.
+- Message.
+
+Requirements:
+
+- Client-side validation.
+- Server-side validation.
+- Loading indicator.
+- Success message.
+- Error message.
+- Spam protection.
+- Secure submission processing.
+
+Messages must be stored securely or delivered through an authorized server-side service.
+
+Public visitors must not receive permission to read other visitors' contact messages.
+
+Admin should be able to view and manage submitted messages.
+
+---
+
+# 9. ADMIN DASHBOARD
+
+## 9.1 Admin Overview
+
+The Admin Dashboard must be a separate and protected interface.
+
+Admin must be able to manage the complete public portfolio without editing source code.
+
+## 9.2 Admin Authentication
+
+Authentication Method:
+
+**Email + Password Only.**
+
+Google Login must not be implemented.
+
+### Authentication Requirements
+
+- Admin Login.
+- Logout.
+- Session Management.
+- Protected Routes.
+- Password Reset (when properly configured).
+- Unauthorized Access Handling.
+- Secure Authentication.
+
+Public administrator registration must be disabled.
+
+The initial authorized administrator account should be created through a secure setup process.
+
+The application must not expose privileged Supabase credentials in frontend code.
+
+## 9.3 Dashboard Overview
+
+The dashboard should provide:
+
+- Profile Summary.
+- Total Projects.
+- Total Skills.
+- Total Education Records.
+- Total Experience Records.
+- Total Contact Messages.
+- Recently Updated Content.
+- Quick Management Links.
+
+Only real database values should be displayed.
+
+## 9.4 Profile Management
+
+Admin can:
+
+- Edit Full Name.
+- Edit Professional Title.
+- Edit Biography.
+- Edit Career Goals.
+- Edit Location.
+- Change Profile Photograph.
+- Upload CV.
+- Update Email and Contact Information.
+- Update language-specific profile descriptions.
+
+## 9.5 Education Management
+
+Admin can:
+
+- Create Education Record.
+- Edit Education Record.
+- Delete Education Record.
+- Update Institution.
+- Update Qualification.
+- Change Status.
+- Change Passing Year.
+- Change Expected Completion Year.
+- Reorder Education Records.
+
+## 9.6 Experience Management
+
+Admin can:
+
+- Add Company.
+- Edit Company.
+- Update Job Title.
+- Update Department.
+- Update Joining Date.
+- Update Leaving Date.
+- Mark Employment as Current or Previous.
+- Add Responsibilities.
+- Reorder Experience Records.
+
+## 9.7 Skills Management
+
+Admin can:
+
+- Add Skill.
+- Edit Skill.
+- Delete Skill.
+- Create Skill Category.
+- Change Skill Category.
+- Reorder Skills.
+- Publish or hide skills.
+
+## 9.8 Projects Management
+
+Admin can:
+
+- Add Project.
+- Edit Project.
+- Delete Project.
+- Upload Project Thumbnail.
+- Upload Project Gallery.
+- Update Project Description.
+- Add Technologies.
+- Add Demo URL.
+- Add GitHub URL.
+- Set Featured Status.
+- Change Project Visibility.
+- Reorder Projects.
+
+## 9.9 Training & Membership Management
+
+Admin can:
+
+- Add Training.
+- Edit Training.
+- Delete Training.
+- Upload Certificate.
+- Add Organization Membership.
+- Edit Membership.
+- Delete Membership.
+- Change Visibility.
+
+Training and membership must remain separate content types.
+
+## 9.10 Social Media Management
+
+Admin can:
+
+- Add Platform.
+- Add Profile URL.
+- Edit URL.
+- Delete URL.
+- Enable or Disable Display.
+- Reorder Social Media Icons.
+
+## 9.11 Contact Management
+
+Admin can:
+
+- View Contact Messages.
+- View Sender Information.
+- Read Message.
+- Mark as Read.
+- Mark as Unread.
+- Archive Message.
+- Delete Message.
+
+Contact messages must not be publicly accessible.
+
+## 9.12 Website Settings
+
+Admin can manage:
+
+- Website Name.
+- Website Logo.
+- Default Theme.
+- SEO Title.
+- SEO Description.
+- Favicon.
+- Social Sharing Image.
+- Default Language.
+- Public Contact Information.
+
+The default language must remain English unless changed intentionally.
+
+---
+
+# 10. DATABASE REQUIREMENTS
+
+## 10.1 Supabase Project
+
+Create a new dedicated Supabase project.
+
+Project Name:
+
+`bikash-personal-portfolio`
+
+The project must remain separate from every other application.
+
+## 10.2 Proposed Database Tables
+
+### 1. profiles
+
+Purpose: Store personal profile information.
+
+Suggested fields:
+
+- id.
+- full_name.
+- professional_title_en.
+- professional_title_bn.
+- biography_en.
+- biography_bn.
+- career_goal_en.
+- career_goal_bn.
+- location.
+- profile_image_url.
+- cv_file_url.
+- contact_email.
+- contact_phone.
+- updated_at.
+
+### 2. education
+
+Suggested fields:
+
+- id.
+- qualification_en.
+- qualification_bn.
+- institution.
+- passing_year.
+- expected_completion_year.
+- current_semester.
+- status.
+- description_en.
+- description_bn.
+- sort_order.
+- is_visible.
+- created_at.
+- updated_at.
+
+### 3. experience
+
+Suggested fields:
+
+- id.
+- company_name.
+- designation.
+- department.
+- workplace.
+- floor.
+- joining_date.
+- leaving_date.
+- employment_status.
+- responsibilities.
+- description_en.
+- description_bn.
+- sort_order.
+- is_visible.
+- created_at.
+- updated_at.
+
+### 4. skills
+
+Suggested fields:
+
+- id.
+- name_en.
+- name_bn.
+- category.
+- description_en.
+- description_bn.
+- sort_order.
+- is_visible.
+- created_at.
+
+### 5. projects
+
+Suggested fields:
+
+- id.
+- project_name.
+- project_name_bn.
+- category.
+- description_en.
+- description_bn.
+- thumbnail_url.
+- technologies.
+- demo_url.
+- github_url.
+- project_status.
+- is_featured.
+- sort_order.
+- is_published.
+- created_at.
+- updated_at.
+
+### 6. training
+
+Suggested fields:
+
+- id.
+- course_name.
+- provider_name.
+- provider_url.
+- start_date.
+- completion_date.
+- completion_status.
+- certificate_url.
+- description_en.
+- description_bn.
+- is_visible.
+- created_at.
+- updated_at.
+
+### 7. memberships
+
+Suggested fields:
+
+- id.
+- organization_name.
+- membership_type.
+- membership_status.
+- membership_date.
+- official_url.
+- description_en.
+- description_bn.
+- is_visible.
+- created_at.
+- updated_at.
+
+### 8. social_links
+
+Suggested fields:
+
+- id.
+- platform.
+- profile_url.
+- icon_name.
+- sort_order.
+- is_visible.
+- created_at.
+- updated_at.
+
+### 9. site_settings
+
+Suggested fields:
+
+- id.
+- setting_key.
+- setting_value.
+- updated_at.
+
+### 10. contact_messages
+
+Suggested fields:
+
+- id.
+- sender_name.
+- sender_email.
+- subject.
+- message.
+- status.
+- created_at.
+
+### 11. admin_profiles
+
+Purpose: Maintain administrator authorization information.
+
+Suggested fields:
+
+- user_id.
+- role.
+- created_at.
+
+Authorization must be controlled through trusted database-side information and secure RLS policies.
+
+Do not use user-editable metadata to authorize administrators.
+
+The initial setup should provision one authorized administrator.
+
+## 10.3 Database Design Rules
+
+- Use UUID primary keys where appropriate.
+- Use timestamps for records.
+- Use appropriate foreign keys.
+- Use database constraints.
+- Store multilingual content separately.
+- Avoid unnecessary duplicate data.
+- Use indexes for frequently queried fields.
+- Maintain clean relationships.
+- Do not store administrator passwords in custom database tables.
+
+The exact database schema must be reviewed before implementation.
+
+---
+
+# 11. SUPABASE STORAGE REQUIREMENTS
+
+Create dedicated storage buckets for:
+
+1. `profile-images`
+2. `project-images`
+3. `certificates`
+4. `cv-files`
+5. `website-assets`
+
+Storage access must follow the actual privacy requirements.
+
+### Public Assets
+
+Published profile photos and published project images may be publicly readable.
+
+### Private Assets
+
+Unpublished certificates, private documents, and other restricted files must not be publicly accessible.
+
+### Upload Features
+
+- Image upload.
+- Image replacement.
+- Image deletion.
+- File type validation.
+- File size validation.
+- Safe file naming.
+- Upload progress.
+- Upload error handling.
+
+All Storage access policies must be designed and tested.
+
+---
+
+# 12. SECURITY REQUIREMENTS
+
+Security is a mandatory requirement.
+
+## 12.1 Authentication
+
+- Use Supabase Auth.
+- Email and password authentication only.
+- Disable public administrator registration.
+- Create the authorized administrator using a controlled setup procedure.
+- Secure session handling.
+- Implement logout.
+- Implement protected admin routing.
+
+## 12.2 Authorization
+
+- Only the authorized administrator can modify portfolio content.
+- Public visitors can only access published public content.
+- Public visitors cannot modify database records.
+- Public visitors cannot read private contact messages.
+- Administrative operations require appropriate authorization.
+
+## 12.3 Row Level Security
+
+Enable RLS on every exposed public-schema table.
+
+Create policies according to actual data-access requirements.
+
+At minimum:
+
+- Public read access for approved published content.
+- Authenticated administrator access for authorized content management.
+- No unauthorized insert, update, or delete access.
+- Private contact messages must remain protected.
+- Storage policies must match file privacy requirements.
+
+Authentication alone must not be treated as administrator authorization.
+
+## 12.4 API Key Security
+
+- Use only the appropriate publishable key in browser code.
+- Never expose Supabase service-role or secret keys.
+- Store server-only credentials in Vercel environment variables.
+- Never commit secrets into Git.
+- Validate incoming data on the server where applicable.
+
+## 12.5 Form Security
+
+- Validate user input.
+- Sanitize rendered content.
+- Prevent stored and reflected XSS.
+- Apply spam protection.
+- Implement rate limiting where appropriate.
+- Protect administrative operations against CSRF where the chosen architecture requires it.
+
+## 12.6 Security Testing
+
+Perform testing for:
+
+- Unauthorized Admin Access.
+- Authentication Bypass.
+- RLS Policy Errors.
+- Insecure Object Access.
+- Exposed API Secrets.
+- Public Access to Private Files.
+- Contact Message Data Exposure.
+- File Upload Vulnerabilities.
+
+---
+
+# 13. SEO REQUIREMENTS
+
+The website must be search-engine friendly.
+
+Required features:
+
+- SEO-friendly page title.
+- Meta description.
+- Canonical URL.
+- Open Graph metadata.
+- Social Sharing Image.
+- Favicon.
+- Semantic HTML.
+- Structured headings.
+- Sitemap.
+- Robots.txt.
+- Descriptive image alt text.
+- Clean URLs.
+- Search-engine-readable content.
+
+Suggested SEO Title:
+
+"Bikash Bowmick | IE Motivator, Textile Engineering Student & Web Developer"
+
+Suggested Meta Description:
+
+"Explore the professional portfolio of Bikash Bowmick, an IE Motivator, Textile Engineering student, and Web Development enthusiast from Chittagong, Bangladesh."
+
+Support English and Bangla metadata where appropriate.
+
+---
+
+# 14. PERFORMANCE REQUIREMENTS
+
+The website should:
+
+- Load efficiently on mobile networks.
+- Optimize images.
+- Use modern image formats.
+- Avoid unnecessary JavaScript dependencies.
+- Minimize render-blocking resources.
+- Lazy-load non-critical images.
+- Avoid layout shifts.
+- Use efficient database queries.
+- Cache appropriate public assets.
+- Provide loading states for database-driven sections.
+
+Performance should be tested using Lighthouse.
+
+Target metrics:
+
+- Largest Contentful Paint (LCP): ≤ 2.5 seconds.
+- Interaction to Next Paint (INP): ≤ 200 milliseconds.
+- Cumulative Layout Shift (CLS): ≤ 0.1.
+
+These are performance targets, not guaranteed results.
+
+---
+
+# 15. ACCESSIBILITY REQUIREMENTS
+
+Follow practical WCAG 2.2 AA accessibility guidance.
+
+Requirements:
+
+- Keyboard navigation.
+- Visible focus states.
+- Appropriate color contrast.
+- Accessible form labels.
+- Semantic HTML.
+- Screen-reader-friendly controls.
+- Descriptive button labels.
+- Image alternative text.
+- Reduced-motion support.
+- Accessible mobile navigation.
+
+Both English and Bangla content must remain readable.
+
+---
+
+# 16. ERROR HANDLING & USER FEEDBACK
+
+All interactive features must provide clear feedback.
+
+Required states:
+
+- Loading.
+- Success.
+- Empty Data.
+- Validation Error.
+- Network Error.
+- Authentication Error.
+- Permission Denied.
+- Upload Error.
+- Not Found.
+
+The website should never display raw database errors or internal security information to visitors.
+
+---
+
+# 17. WEBSITE ANALYTICS
+
+Analytics are not mandatory for the initial release.
+
+The architecture may support future integration of a privacy-conscious analytics service.
+
+Potential metrics:
+
+- Website Visits.
+- Page Views.
+- Project Views.
+- Contact Form Submissions.
+- CV Downloads.
+
+Do not collect unnecessary personal information from visitors.
+
+---
+
+# 18. NON-FUNCTIONAL REQUIREMENTS
+
+| Requirement | Description |
+|---|---|
+| Reliability | Public website should remain accessible during normal operation. |
+| Security | Enforce authentication, authorization, and RLS. |
+| Maintainability | Keep code modular and documented. |
+| Scalability | Support additional projects, skills, and employment records. |
+| Responsiveness | Support mobile, tablet, and desktop. |
+| Accessibility | Follow WCAG 2.2 AA guidance. |
+| Performance | Optimize images, frontend assets, and database access. |
+| Compatibility | Support modern Chrome, Firefox, Safari, and Edge. |
+| Privacy | Keep private administrator and visitor data protected. |
+| Localization | Support English and Bangla. |
+
+---
+
+# 19. TESTING REQUIREMENTS
+
+## 19.1 Public Website Testing
+
+Test:
+
+- Homepage Loading.
+- Header Navigation.
+- Profile Photo Display.
+- About Me Content.
+- Education Records.
+- Experience Records.
+- Skills Display.
+- Project Cards.
+- Training and Membership.
+- Social Media Links.
+- Contact Information.
+- Contact Form.
+- Language Switching.
+- Theme Switching.
+- CV Download.
+
+## 19.2 Admin Testing
+
+Test:
+
+- Admin Login.
+- Invalid Password.
+- Logout.
+- Session Persistence.
+- Protected Routes.
+- Profile Editing.
+- Education CRUD.
+- Experience CRUD.
+- Skills CRUD.
+- Projects CRUD.
+- Training CRUD.
+- Membership CRUD.
+- Social Links CRUD.
+- Website Settings.
+- File Upload.
+- Contact Message Management.
+
+CRUD means Create, Read, Update, and Delete.
+
+## 19.3 Security Testing
+
+Test:
+
+- Public visitors cannot access Admin Dashboard data.
+- Unauthenticated visitors cannot perform administrative operations.
+- Authenticated non-admin users cannot modify portfolio records.
+- Private files cannot be accessed publicly.
+- Contact messages cannot be retrieved by unauthorized visitors.
+- No privileged secret is exposed in frontend assets.
+
+## 19.4 Responsive Testing
+
+Test:
+
+- Mobile portrait.
+- Mobile landscape.
+- Tablet.
+- Desktop.
+- Large desktop.
+
+## 19.5 Browser Testing
+
+Test current supported versions of:
+
+- Google Chrome.
+- Microsoft Edge.
+- Mozilla Firefox.
+- Safari.
+
+---
+
+# 20. DEPLOYMENT REQUIREMENTS
+
+## 20.1 Supabase Deployment
+
+- Create dedicated Supabase project.
+- Configure PostgreSQL.
+- Configure Auth.
+- Create database schema.
+- Configure RLS.
+- Create Storage buckets.
+- Configure Storage policies.
+- Provision the authorized administrator.
+- Verify database access.
+
+## 20.2 Vercel Deployment
+
+- Connect Git repository.
+- Configure build and deployment settings.
+- Configure environment variables.
+- Configure production URL.
+- Enable HTTPS.
+- Verify public website.
+- Verify Admin Login.
+- Verify Supabase connectivity.
+
+## 20.3 Domain
+
+Custom domain is not yet selected.
+
+Use the Vercel-provided deployment URL initially.
+
+Support custom domain configuration later.
+
+---
+
+# 21. DEVELOPMENT PHASES
+
+## Phase 1 — Requirements & Architecture
+
+- Review PRD.
+- Finalize system architecture.
+- Define database architecture.
+- Define API contracts.
+- Define security model.
+- Define design system.
+
+Deliverable: Approved Architecture and Technical Specification.
+
+## Phase 2 — UI/UX Design
+
+- Create design system.
+- Design Header.
+- Design Hero Section.
+- Design About Section.
+- Design Education Section.
+- Design Experience Section.
+- Design Skills Section.
+- Design Projects Section.
+- Design Training and Membership.
+- Design Contact Section.
+- Design Admin Login.
+- Design Admin Dashboard.
+
+Deliverable: Approved Responsive UI Design.
+
+## Phase 3 — Supabase Backend
+
+- Create dedicated Supabase project.
+- Create database tables.
+- Implement RLS.
+- Configure Authentication.
+- Configure Storage.
+- Implement required server-side operations.
+- Test database permissions.
+
+Deliverable: Verified Backend Infrastructure.
+
+## Phase 4 — Public Frontend
+
+- Build responsive layout.
+- Implement navigation.
+- Implement English/Bangla switching.
+- Implement theme switching.
+- Integrate Supabase data.
+- Build portfolio sections.
+- Implement contact functionality.
+- Implement SEO.
+
+Deliverable: Functional Public Website.
+
+## Phase 5 — Admin Dashboard
+
+- Implement Admin Login.
+- Implement protected routing.
+- Build dashboard overview.
+- Build profile management.
+- Build education management.
+- Build experience management.
+- Build skills management.
+- Build project management.
+- Build training and membership management.
+- Build social media management.
+- Build contact message management.
+- Build website settings.
+
+Deliverable: Functional Admin Dashboard.
+
+## Phase 6 — QA & Security
+
+- Functional testing.
+- UI testing.
+- Responsive testing.
+- Authentication testing.
+- RLS testing.
+- Storage security testing.
+- Performance testing.
+- SEO testing.
+- Cross-browser testing.
+
+Deliverable: Production Verification Report.
+
+## Phase 7 — Deployment
+
+- Connect Git repository.
+- Deploy through Vercel.
+- Connect production Supabase project.
+- Configure environment variables.
+- Run production tests.
+- Verify Admin Access.
+- Verify public content.
+- Verify deployment and HTTPS.
+
+Deliverable: Live Personal Portfolio Website.
+
+---
+
+# 22. ACCEPTANCE CRITERIA
+
+The product will be considered ready for production when all critical requirements below are satisfied.
+
+### Public Website
+
+- [ ] Public website opens successfully.
+- [ ] English is the default language.
+- [ ] Bangla language switching works.
+- [ ] Selected language persists between visits.
+- [ ] Dark and Light themes work.
+- [ ] All required portfolio sections are present.
+- [ ] Profile photo displays correctly.
+- [ ] Education information is accurate.
+- [ ] Work experience information is accurate.
+- [ ] Skills are correctly categorized.
+- [ ] All three initial projects are displayed.
+- [ ] Training and membership are correctly categorized.
+- [ ] Social media URLs can be added later.
+- [ ] Email contact link works.
+- [ ] Phone contact link works.
+- [ ] WhatsApp contact link works.
+- [ ] Contact form works securely.
+- [ ] Website is responsive.
+
+### Admin Dashboard
+
+- [ ] Separate `/admin` route exists.
+- [ ] Email/password login works.
+- [ ] Google login is not available.
+- [ ] Public registration is disabled.
+- [ ] Unauthorized users cannot access admin routes.
+- [ ] Profile management works.
+- [ ] Education management works.
+- [ ] Experience management works.
+- [ ] Skills management works.
+- [ ] Project management works.
+- [ ] Training management works.
+- [ ] Membership management works.
+- [ ] Social media management works.
+- [ ] Contact message management works.
+- [ ] Image and document uploads work according to permissions.
+- [ ] Changes are reflected on the public website.
+
+### Backend & Security
+
+- [ ] Dedicated Supabase project is used.
+- [ ] Database schema is implemented.
+- [ ] RLS is enabled on exposed tables.
+- [ ] Authorization policies are tested.
+- [ ] Storage policies are tested.
+- [ ] No privileged secrets are exposed.
+- [ ] Private contact messages are protected.
+- [ ] Public visitors cannot modify protected data.
+
+### Deployment
+
+- [ ] Website is deployed on Vercel.
+- [ ] Production environment variables are configured.
+- [ ] HTTPS works.
+- [ ] Production database connection works.
+- [ ] Production Admin Login works.
+- [ ] Production smoke tests pass.
+
+All critical security and authentication tests must pass before production approval.
+
+---
+
+# 23. OUT OF SCOPE FOR INITIAL RELEASE
+
+The following features are not required for the initial version:
+
+- Public user registration.
+- Visitor accounts.
+- Google Authentication.
+- Blog and article publishing.
+- Online payments.
+- Subscription system.
+- E-commerce.
+- Public comments.
+- Chat system.
+- Advanced analytics dashboard.
+- Multiple administrator roles.
+- Multi-user content approval.
+
+These features may be considered in future versions.
+
+---
+
+# 24. OPEN ITEMS & FUTURE CONTENT
+
+The following information is intentionally left configurable because it has not yet been supplied or confirmed.
+
+| Item | Status |
+|---|---|
+| Custom Domain | Not selected |
+| LinkedIn URL | To be added |
+| Facebook URL | To be added |
+| Instagram URL | To be added |
+| GitHub URL | To be added |
+| YouTube URL | To be added |
+| WhatsApp Profile Link | To be added/configured |
+| TikTok URL | To be added |
+| X URL | To be added |
+| Threads URL | To be added |
+| Project Descriptions | To be completed |
+| Project Images | To be uploaded |
+| Project Demo URLs | To be added |
+| GitHub Project URLs | To be added |
+| Digital Marketing Certificate Status | Not confirmed |
+| CV / Resume | To be uploaded |
+| Ansar TDP Membership Date | Not provided |
+| Bangla Biography | To be completed |
+| Website Logo | To be designed or uploaded |
+| Admin Account Email | To be configured securely |
+
+All missing content must be manageable through the Admin Dashboard.
+
+The developer must not invent missing personal information, certificates, social media profiles, project URLs, or achievements.
+
+---
+
+# 25. FINAL PRODUCT DEFINITION
+
+The final product will be a professional, bilingual, responsive, single-page personal portfolio website with an independent and secure Admin Dashboard.
+
+### Confirmed Product Configuration
+
+| Category | Decision |
+|---|---|
+| Website Owner | Bikash Bowmick |
+| Website Type | Personal Portfolio |
+| Design | Creative Developer Portfolio |
+| Layout | Single Page |
+| Default Language | English |
+| Secondary Language | Bangla |
+| Language Switcher | Yes |
+| Theme | Dark + Light |
+| Admin Dashboard | Separate Page |
+| Admin Route | /admin |
+| Authentication | Email + Password |
+| Google Login | Not Required |
+| Backend | Supabase |
+| Database | PostgreSQL |
+| Authentication Service | Supabase Auth |
+| Storage | Supabase Storage |
+| Database Security | RLS |
+| Supabase Project | Dedicated New Project |
+| Frontend | HTML, CSS, JavaScript |
+| Hosting | Vercel |
+| Custom Domain | To Be Selected |
+
+### Final Product Goal
+
+Create a professional digital portfolio that accurately represents Bikash Bowmick's personal identity, education, Industrial Engineering profession, technical skills, projects, and career aspirations.
+
+The website must be easy to maintain, secure, responsive, bilingual, and extensible through a separate Admin Dashboard.
+
+**END OF PRD — VERSION 1.0**

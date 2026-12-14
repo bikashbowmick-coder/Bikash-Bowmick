@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design System Tokens — Default Dark Mode */
+:root {
+  color-scheme: dark;
+
+  --color-surface-page: #0B1120;
+  --color-surface-raised: #131C31;
+  --color-surface-overlay: #1B263F;
+  --color-surface-header: rgba(11, 17, 32, 0.88);
+  --color-surface-inverse: #F8FAFC;
+
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #94A3B8;
+  --color-text-disabled: #64748B;
+  --color-text-inverse: #0B1120;
+  --color-text-link: #22D3EE;
+  --color-text-link-hover: #67E8F9;
+  --color-text-accent: #FBBF24;
+
+  --color-border-subtle: #1E293B;
+  --color-border-default: #64748B;
+  --color-border-strong: #94A3B8;
+
+  --color-action-primary-bg: #22D3EE;
+  --color-action-primary-hover: #67E8F9;
+  --color-action-primary-active: #06B6D4;
+  --color-action-primary-text: #082F49;
+
+  --color-action-secondary-bg: #1B263F;
+  --color-action-secondary-hover: #263554;
+  --color-action-secondary-text: #F1F5F9;
+
+  --color-status-current-bg: #164E63;
+  --color-status-current-text: #67E8F9;
+  --color-status-current-border: #0891B2;
+
+  --color-status-completed-bg: #065F46;
+  --color-status-completed-text: #A7F3D0;
+  --color-status-completed-border: #10B981;
+
+  --color-status-unconfirmed-bg: #78350F;
+  --color-status-unconfirmed-text: #FDE68A;
+  --color-status-unconfirmed-border: #D97706;
+
+  --color-focus-ring: #67E8F9;
+  --color-selection-bg: #0E7490;
+  --color-selection-text: #F8FAFC;
+  --color-backdrop-scrim: rgba(2, 6, 23, 0.72);
+
+  --grad-surface-hero: linear-gradient(135deg, #0B1120 0%, #101D35 55%, #0D1B2A 100%);
+  --grad-text-accent: linear-gradient(120deg, #67E8F9 0%, #38BDF8 55%, #FBBF24 100%);
+
+  --font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 260ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light Mode Tokens */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-surface-page: #F8FAFC;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-overlay: #F1F5F9;
+  --color-surface-header: rgba(248, 250, 252, 0.90);
+  --color-surface-inverse: #0B1120;
+
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
+  --color-text-disabled: #94A3B8;
+  --color-text-inverse: #F8FAFC;
+  --color-text-link: #0E7490;
+  --color-text-link-hover: #155E75;
+  --color-text-accent: #B45309;
+
+  --color-border-subtle: #E2E8F0;
+  --color-border-default: #64748B;
+  --color-border-strong: #334155;
+
+  --color-action-primary-bg: #0E7490;
+  --color-action-primary-hover: #155E75;
+  --color-action-primary-active: #164E63;
+  --color-action-primary-text: #FFFFFF;
+
+  --color-action-secondary-bg: #F1F5F9;
+  --color-action-secondary-hover: #E2E8F0;
+  --color-action-secondary-text: #0F172A;
+
+  --color-status-current-bg: #CFFAFE;
+  --color-status-current-text: #155E75;
+  --color-status-current-border: #0891B2;
+
+  --color-status-completed-bg: #A7F3D0;
+  --color-status-completed-text: #064E3B;
+  --color-status-completed-border: #047857;
+
+  --color-status-unconfirmed-bg: #FEF3C7;
+  --color-status-unconfirmed-text: #78350F;
+  --color-status-unconfirmed-border: #D97706;
+
+  --color-focus-ring: #0E7490;
+  --color-selection-bg: #A5F3FC;
+  --color-selection-text: #0F172A;
+  --color-backdrop-scrim: rgba(15, 23, 42, 0.55);
+
+  --grad-surface-hero: linear-gradient(135deg, #F8FAFC 0%, #ECFEFF 55%, #F1F5F9 100%);
+  --grad-text-accent: linear-gradient(120deg, #0E7490 0%, #0369A1 55%, #B45309 100%);
+}
+
+/* Bangla Typography Rules */
+:lang(bn) {
+  --font-display: 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', sans-serif;
+  --font-body: 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', sans-serif;
+  letter-spacing: 0em;
+  hyphens: none;
+}
+
+:lang(bn) body,
+:lang(bn) p,
+:lang(bn) li {
+  line-height: 1.75;
+}
+
+:lang(bn) em {
+  font-style: normal;
+  font-weight: 600;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+body {
+  background-color: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-selection-bg);
+  color: var(--color-selection-text);
+}
+
+/* WCAG 2.2 SC 2.4.11 Focus Not Obscured: keep sticky header offset on anchor jump */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Visible Keyboard Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
